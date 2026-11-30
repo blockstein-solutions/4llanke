@@ -1,6 +1,6 @@
 # 4LLANKE — Website
 
-Marketing website for **4LLANKE** (https://4llanke.com) — AI training & freelancing support.
+Marketing website for **4LLANKE** (https://4llanke.app) — AI training & freelancing support.
 *Learn. Qualify. Navigate. Grow.*
 
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 and Lucide icons.
@@ -143,17 +143,17 @@ CONTACT_INBOX_EMAIL=...
 4. Environment variables: none are required. Add them only if you connect the contact form backend.
 5. Deploy, then check the preview URL (all pages, `/sitemap.xml`, `/robots.txt`).
 
-### Custom domain (4llanke.com)
-1. Vercel → Project → **Settings → Domains** → add `4llanke.com` and `www.4llanke.com`.
+### Custom domain (4llanke.app)
+1. Vercel → Project → **Settings → Domains** → add `4llanke.app` and `www.4llanke.app`.
 2. At your domain registrar's DNS settings, add the records Vercel shows. Typically:
    - `A` record, host `@` → `76.76.21.21`
    - `CNAME` record, host `www` → `cname.vercel-dns.com`
 
    (Always use the exact values Vercel displays for your project — they can differ.)
-3. Choose which one redirects to the other (recommended: `www` → apex `4llanke.com`, matching
+3. Choose which one redirects to the other (recommended: `www` → apex `4llanke.app`, matching
    `businessConfig.domain`).
 4. HTTPS certificates are issued automatically once DNS propagates (minutes to a few hours).
-5. Submit `https://4llanke.com/sitemap.xml` in Google Search Console.
+5. Submit `https://4llanke.app/sitemap.xml` in Google Search Console.
 
 Other hosts (Netlify, a Node server) also work: run `npm run build` then `npm start`.
 

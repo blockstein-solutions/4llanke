@@ -40,7 +40,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#28C5FF" }}>
           <span>{businessConfig.tagline}</span>
-          <span style={{ color: "#cbd5e1" }}>4llanke.com</span>
+          <span style={{ color: "#cbd5e1" }}>{new URL(businessConfig.domain).host}</span>
         </div>
       </div>
     ),

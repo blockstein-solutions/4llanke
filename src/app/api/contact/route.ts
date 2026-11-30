@@ -23,7 +23,7 @@ async function deliver(data: ContactFormValues): Promise<boolean> {
   //   method: "POST",
   //   headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
   //   body: JSON.stringify({
-  //     from: "4LLANKE Website <website@4llanke.com>",
+  //     from: "4LLANKE Website <website@4llanke.app>",
   //     to: process.env.CONTACT_INBOX_EMAIL,
   //     reply_to: data.email,
   //     subject: `Website inquiry: ${data.service}`,

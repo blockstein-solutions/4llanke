@@ -72,7 +72,7 @@ export interface FAQ {
 
 export const businessConfig = {
   name: "4LLANKE",
-  domain: "https://4llanke.com",
+  domain: "https://4llanke.app",
   tagline: "Learn. Qualify. Navigate. Grow.",
   location: "Kenya",
   description:
@@ -105,7 +105,7 @@ export const businessConfig = {
      * Example format: "2547XXXXXXXX". Leave "" until you have it.
      */
     whatsapp: "",
-    /** Business email, e.g. "hello@4llanke.com". Leave "" until it exists. */
+    /** Business email, e.g. "hello@4llanke.app". Leave "" until it exists. */
     email: "",
     /** Typical reply window shown on the Contact page. Keep it honest. */
     responseNote: "We reply to inquiries as soon as we can during business hours (East Africa Time).",
