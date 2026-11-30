@@ -72,7 +72,7 @@ export interface FAQ {
 
 export const businessConfig = {
   name: "4LLANKE",
-  domain: "https://4llanke.app",
+  domain: "https://www.4llanke.app",
   tagline: "Learn. Qualify. Navigate. Grow.",
   location: "Kenya",
   description:

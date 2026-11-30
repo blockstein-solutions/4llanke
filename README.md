@@ -150,10 +150,10 @@ CONTACT_INBOX_EMAIL=...
    - `CNAME` record, host `www` → `cname.vercel-dns.com`
 
    (Always use the exact values Vercel displays for your project — they can differ.)
-3. Choose which one redirects to the other (recommended: `www` → apex `4llanke.app`, matching
+3. Keep `4llanke.app` redirecting to `www.4llanke.app` (Vercel's default), matching
    `businessConfig.domain`).
 4. HTTPS certificates are issued automatically once DNS propagates (minutes to a few hours).
-5. Submit `https://4llanke.app/sitemap.xml` in Google Search Console.
+5. Submit `https://www.4llanke.app/sitemap.xml` in Google Search Console.
 
 Other hosts (Netlify, a Node server) also work: run `npm run build` then `npm start`.
 
