@@ -104,20 +104,20 @@ export const businessConfig = {
      * WhatsApp number in international format, digits only, no "+" or spaces.
      * Example format: "2547XXXXXXXX". Leave "" until you have it.
      */
-    whatsapp: "",
+    whatsapp: "254794399846",
     /** Business email, e.g. "hello@4llanke.app". Leave "" until it exists. */
-    email: "",
+    email: "4llanke@gmail.com",
     /** Typical reply window shown on the Contact page. Keep it honest. */
     responseNote: "We reply to inquiries as soon as we can during business hours (East Africa Time).",
   },
 
   /** Full profile URLs. Empty links are hidden automatically. */
   socialLinks: {
-    instagram: "",
-    tiktok: "",
-    facebook: "",
+    instagram: "https://www.instagram.com/4llanke_",
+    tiktok: "https://www.tiktok.com/@4llanke_",
+    facebook: "https://www.facebook.com/4llanke",
     linkedin: "",
-    x: "",
+    x: "https://x.com/4llanke",
   },
 
   /**
@@ -147,7 +147,7 @@ export const businessConfig = {
       enabled: true,
       label: "M-Pesa Till Number",
       description: "Lipa na M-Pesa Buy Goods to our business Till.",
-      details: "",
+      details: "Till Number: 4403049",
     },
     {
       id: "bankTransfer",
@@ -167,14 +167,25 @@ export const businessConfig = {
 
   founder: {
     /** Fill these in to show the founder block on the About page. */
-    name: "",
-    role: "Founder",
+    name: "Allano 🍉",
+    role: "Founder | Remote Work & AI Freelancing Specialist",
     /** Paragraphs of your story. */
-    bio: [] as string[],
+    bio: [
+      "Allano is a digital entrepreneur and remote-work specialist who has been navigating the online work ecosystem since 2023. His journey began on Remotasks, where he gained hands-on experience with online tasking, AI data work, and the evolving opportunities in the digital economy.",
+      "Over the years, he has expanded his experience across multiple AI training and freelancing platforms, including Outlier, Handshake AI, Mercor, Micro1, and others. Having personally explored these platforms and their workflows, he understands the challenges people face when trying to get started, find legitimate opportunities, and navigate the world of remote work.",
+      "Through his work, Allano aims to make AI training and online work more accessible by helping people understand the platforms, navigate onboarding processes, build the right skills, and approach digital opportunities with realistic expectations. His philosophy is simple: learn the process, understand the opportunity, and work smart.",
+    ] as string[],
     /** Path under /public, e.g. "/images/founder.jpg". */
     image: "",
     /** Short, factual experience points. */
-    experience: [] as string[],
+    experience: [
+      "Remote work and AI tasking since 2023",
+      "Experience navigating AI training and data annotation platforms",
+      "Familiarity with Outlier, Handshake AI, Mercor, Micro1, Remotasks, and other platforms",
+      "AI platform onboarding and account navigation",
+      "Remote work guidance, freelancing, and digital opportunities",
+      "Helping beginners navigate the online work ecosystem",
+    ] as string[],
   },
 
   /** Add genuine testimonials only (with permission). Section hides when empty. */
