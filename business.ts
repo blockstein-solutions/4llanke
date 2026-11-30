@@ -1,0 +1,440 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  4LLANKE — CENTRAL BUSINESS CONFIGURATION
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Edit this one file to change contact details, prices, services, payment
+ *  instructions, founder info and testimonials. Every page reads from here.
+ *
+ *  Empty strings ("") mean "not configured yet". The site hides or replaces
+ *  anything that is empty, so it never shows a broken or invented contact.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+export type Currency = "KES" | "USD";
+
+export type ServiceCategoryId = "training" | "onboarding" | "career" | "consultation";
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  label: string;
+  blurb: string;
+}
+
+export interface Service {
+  /** Stable id used in URLs (e.g. /contact?service=ai-training). Don't change once live. */
+  slug: string;
+  category: ServiceCategoryId;
+  title: string;
+  /** One-line summary used on cards and price lists. */
+  summary: string;
+  /** Full description shown on the Services page. */
+  description: string;
+  /** Optional "what we help with" bullets. */
+  includes?: string[];
+  /** Optional important notes / limits shown under the card. */
+  notes?: string[];
+  price: { currency: Currency; amount: number };
+  cta: string;
+  /** Exact WhatsApp message sent when the visitor clicks the CTA. */
+  whatsappMessage: string;
+  /** Show a "Popular" badge. */
+  featured?: boolean;
+  /** Shown on the homepage featured grid / price preview. */
+  showOnHome?: boolean;
+}
+
+export interface PaymentMethod {
+  id: "mpesa" | "mpesaTill" | "bankTransfer" | "cryptocurrency";
+  enabled: boolean;
+  label: string;
+  description: string;
+  /**
+   * Public payment details (e.g. a Till number). Leave empty — the site then
+   * says instructions are shared after confirmation. Never put passwords,
+   * PINs or private keys here: this file ships to the browser.
+   */
+  details: string;
+}
+
+export interface Testimonial {
+  name: string;
+  /** e.g. "AI freelancer, Nairobi" or "Sponsor, London" */
+  role: string;
+  quote: string;
+  /** Optional: service the client used. */
+  service?: string;
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export const businessConfig = {
+  name: "4LLANKE",
+  domain: "https://4llanke.com",
+  tagline: "Learn. Qualify. Navigate. Grow.",
+  location: "Kenya",
+  description:
+    "4LLANKE is an AI training and freelancing support initiative focused on helping individuals understand and navigate opportunities in the growing AI training industry.",
+  descriptionLong: [
+    "4LLANKE is an AI training and freelancing support initiative focused on helping individuals understand and navigate opportunities in the growing AI training industry.",
+    "We provide practical training, onboarding assistance, tasking guidance, CV preparation, and personalized consultations.",
+    "Our goal is to make AI freelancing education and legitimate opportunities easier to understand and navigate for individuals across Africa.",
+  ],
+
+  seo: {
+    title: "4LLANKE | AI Training & Freelancing Support",
+    description:
+      "Get practical AI training, AI platform onboarding assistance, tasking guidance, CV preparation, and personalized support with 4LLANKE.",
+    keywords: [
+      "AI training Kenya",
+      "AI freelancing Kenya",
+      "Outlier onboarding assistance",
+      "Handshake AI training",
+      "AI training platforms",
+      "AI tasking guidance",
+      "AI freelancing support Africa",
+      "AI remote work training",
+    ],
+  },
+
+  contacts: {
+    /**
+     * WhatsApp number in international format, digits only, no "+" or spaces.
+     * Example format: "2547XXXXXXXX". Leave "" until you have it.
+     */
+    whatsapp: "",
+    /** Business email, e.g. "hello@4llanke.com". Leave "" until it exists. */
+    email: "",
+    /** Typical reply window shown on the Contact page. Keep it honest. */
+    responseNote: "We reply to inquiries as soon as we can during business hours (East Africa Time).",
+  },
+
+  /** Full profile URLs. Empty links are hidden automatically. */
+  socialLinks: {
+    instagram: "",
+    tiktok: "",
+    facebook: "",
+    linkedin: "",
+    x: "",
+  },
+
+  /**
+   * Contact form delivery.
+   *  - mode "preview": no backend. The form validates and offers WhatsApp /
+   *    email / copy fallbacks. It never claims a message was sent.
+   *  - mode "endpoint": the form POSTs JSON to `endpoint` and shows success
+   *    only when that endpoint returns a 2xx response. See README.
+   */
+  contactForm: {
+    mode: "preview" as "preview" | "endpoint",
+    endpoint: "",
+  },
+
+  paymentNote: "Once your service has been confirmed, our team will provide the appropriate payment instructions.",
+
+  paymentMethods: [
+    {
+      id: "mpesa",
+      enabled: true,
+      label: "M-Pesa",
+      description: "Send money via M-Pesa using the details we share after confirmation.",
+      details: "",
+    },
+    {
+      id: "mpesaTill",
+      enabled: true,
+      label: "M-Pesa Till Number",
+      description: "Lipa na M-Pesa Buy Goods to our business Till.",
+      details: "",
+    },
+    {
+      id: "bankTransfer",
+      enabled: true,
+      label: "Bank Transfer",
+      description: "Local or international bank transfer — convenient for sponsors abroad.",
+      details: "",
+    },
+    {
+      id: "cryptocurrency",
+      enabled: true,
+      label: "Cryptocurrency",
+      description: "Supported networks and the wallet address are confirmed per payment.",
+      details: "",
+    },
+  ] satisfies PaymentMethod[],
+
+  founder: {
+    /** Fill these in to show the founder block on the About page. */
+    name: "",
+    role: "Founder",
+    /** Paragraphs of your story. */
+    bio: [] as string[],
+    /** Path under /public, e.g. "/images/founder.jpg". */
+    image: "",
+    /** Short, factual experience points. */
+    experience: [] as string[],
+  },
+
+  /** Add genuine testimonials only (with permission). Section hides when empty. */
+  testimonials: [] as Testimonial[],
+
+  /** Platforms we provide independent education about. No affiliation implied. */
+  platforms: [
+    {
+      name: "Outlier",
+      note: "Guidance on onboarding steps, dashboards, task instructions and quality expectations.",
+    },
+    {
+      name: "Handshake AI",
+      note: "Guidance on profile setup, assessments, project workflows and task instructions.",
+    },
+  ],
+
+  disclaimer:
+    "4LLANKE is an independent AI training and support service. We are not affiliated with or endorsed by Outlier, Handshake AI, or other third-party platforms unless explicitly stated. Platform eligibility, account approval, task availability, and payments are determined by the respective platforms. Clients must follow each platform’s terms, identity requirements, and geographical eligibility rules.",
+};
+
+/* ───────────────────────────── SERVICES ───────────────────────────── */
+
+export const serviceCategories: ServiceCategory[] = [
+  {
+    id: "training",
+    label: "Training & Education",
+    blurb: "Build a clear understanding of AI training work and how the industry operates.",
+  },
+  {
+    id: "onboarding",
+    label: "Platform Onboarding & Support",
+    blurb: "Guidance through registration, onboarding, dashboards and day-to-day task workflows.",
+  },
+  {
+    id: "career",
+    label: "Career Preparation",
+    blurb: "Present your skills well for AI training and remote work applications.",
+  },
+  {
+    id: "consultation",
+    label: "Consultation & Referrals",
+    blurb: "Direct conversations and, where permitted, access to eligible referral opportunities.",
+  },
+];
+
+export const services: Service[] = [
+  {
+    slug: "ai-training",
+    category: "training",
+    title: "AI Training",
+    summary: "Understand AI training work, how platforms operate, and how to navigate the ecosystem.",
+    description:
+      "Practical training designed to help individuals understand AI training opportunities, how AI training platforms operate, and how to navigate the AI freelancing ecosystem.",
+    price: { currency: "KES", amount: 2000 },
+    cta: "Get AI Training",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in your AI Training service priced at KES 2,000. Kindly share more details.",
+    featured: true,
+    showOnHome: true,
+  },
+  {
+    slug: "ai-tasking-guidance",
+    category: "onboarding",
+    title: "AI Tasking Guidance",
+    summary: "One-to-one help understanding task instructions, workflows and quality expectations.",
+    description:
+      "Personalized assistance for individuals already registered on AI training platforms such as Outlier and Handshake AI.",
+    includes: [
+      "Task instructions",
+      "Platform workflows",
+      "Task dashboards",
+      "Quality expectations",
+      "Appropriate task completion practices",
+    ],
+    notes: [
+      "This is educational and workflow support. Clients remain responsible for completing their own assigned work unless a platform expressly permits delegated assistance.",
+    ],
+    price: { currency: "KES", amount: 3000 },
+    cta: "Get Tasking Support",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in AI Tasking Guidance priced at KES 3,000. I would like assistance understanding task instructions and platform workflows.",
+    featured: true,
+    showOnHome: true,
+  },
+  {
+    slug: "platform-onboarding",
+    category: "onboarding",
+    title: "Platform Onboarding",
+    summary: "Step-by-step guidance through registration, profile setup and assessments.",
+    description: "Step-by-step guidance through the onboarding process on AI training platforms.",
+    includes: [
+      "Registration requirements",
+      "Profile setup",
+      "Assessments",
+      "Onboarding instructions",
+      "Platform navigation",
+    ],
+    price: { currency: "KES", amount: 2000 },
+    cta: "Start Onboarding",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in Platform Onboarding assistance priced at KES 2,000. Kindly guide me on how to get started.",
+    showOnHome: true,
+  },
+  {
+    slug: "bms-answers-guidance",
+    category: "onboarding",
+    title: "BMS & Answers Guidance",
+    summary: "Learn to navigate BMS and Answers resources effectively and appropriately.",
+    description:
+      "Guidance on understanding and using BMS and Answers resources, including how to navigate them effectively and use them appropriately within applicable platform rules.",
+    notes: ["Use of any resource must comply with the relevant platform’s rules and terms."],
+    price: { currency: "KES", amount: 2000 },
+    cta: "Get Guidance",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in BMS & Answers Guidance priced at KES 2,000. Kindly share more information.",
+  },
+  {
+    slug: "account-setup-assistance",
+    category: "onboarding",
+    title: "Account Setup Assistance",
+    summary: "Personal support for eligible applicants through application and account setup.",
+    description:
+      "Personalized support for eligible applicants who need assistance navigating the application and account setup process on supported AI freelancing platforms.",
+    includes: [
+      "Eligibility and requirements review",
+      "Application guidance",
+      "Profile setup assistance",
+      "Onboarding guidance",
+      "Help understanding platform requirements and next steps",
+    ],
+    notes: [
+      "You must satisfy the platform’s own location, identity, and eligibility requirements. Accounts are created in your own legitimate identity.",
+      "This service does not guarantee approval, account activation, access to a platform, availability of paid tasks, or earnings.",
+    ],
+    price: { currency: "USD", amount: 100 },
+    cta: "Request Account Setup Assistance",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in Account Setup Assistance priced at USD 100. I would like to understand the requirements and process.",
+  },
+  {
+    slug: "cv-preparation",
+    category: "career",
+    title: "Professional CV Preparation",
+    summary: "A professional CV tailored for AI training and remote work applications.",
+    description:
+      "Preparation and optimization of a professional CV suitable for AI training opportunities, remote freelancing roles, and relevant online work applications.",
+    price: { currency: "KES", amount: 1000 },
+    cta: "Get Your CV",
+    whatsappMessage:
+      "Hello 4LLANKE, I would like to get my professional CV prepared. I am interested in your CV Preparation service priced at KES 1,000.",
+    showOnHome: true,
+  },
+  {
+    slug: "direct-project-referrals",
+    category: "consultation",
+    title: "Direct Project Referrals",
+    summary: "Access to an eligible, available referral opportunity where referrals are permitted.",
+    description:
+      "Access to an eligible, available referral opportunity for a direct AI training project where referral participation is permitted.",
+    notes: [
+      "Project availability, acceptance, and task allocation are determined by the relevant platform. Purchasing this service does not guarantee a project or work.",
+      "If 4LLANKE receives a referral incentive for an opportunity, we tell you before you proceed.",
+    ],
+    price: { currency: "KES", amount: 500 },
+    cta: "Request a Referral",
+    whatsappMessage:
+      "Hello 4LLANKE, I am interested in Direct Project Referrals priced at KES 500. Kindly let me know if there are currently any eligible opportunities available.",
+  },
+  {
+    slug: "one-on-one-consultation",
+    category: "consultation",
+    title: "One-on-One Consultation",
+    summary: "A personal session to work through your questions about AI freelancing.",
+    description: "A personalized consultation session for individuals who need guidance on:",
+    includes: [
+      "AI freelancing opportunities",
+      "Platform requirements",
+      "Onboarding challenges",
+      "Tasking workflows",
+      "AI training",
+      "Related questions",
+    ],
+    price: { currency: "KES", amount: 1000 },
+    cta: "Book a Consultation",
+    whatsappMessage:
+      "Hello 4LLANKE, I would like to book a One-on-One Consultation priced at KES 1,000. Kindly share the available options.",
+    showOnHome: true,
+  },
+];
+
+/* ─────────────────────────────── FAQ ─────────────────────────────── */
+
+export const faqs: FAQ[] = [
+  {
+    question: "What is AI training?",
+    answer:
+      "AI training work involves people helping improve AI systems — for example by rating responses, writing or reviewing examples, labelling data, or following detailed task guidelines. Platforms such as Outlier and Handshake AI offer this kind of remote work to eligible contributors. We help you understand how it works and what is expected.",
+  },
+  {
+    question: "What services does 4LLANKE offer?",
+    answer:
+      "We offer AI training, AI tasking guidance, platform onboarding guidance, BMS & Answers guidance, account setup assistance for eligible applicants, professional CV preparation, direct project referrals where permitted, and one-on-one consultations. All prices are listed on our Services page.",
+  },
+  {
+    question: "Do I need an existing AI platform account?",
+    answer:
+      "No. Our AI training, CV preparation and consultations are useful whether or not you have an account. Tasking guidance is designed for people who are already registered on a platform.",
+  },
+  {
+    question: "Can you help me register on AI platforms?",
+    answer:
+      "Yes — we guide eligible applicants through registration, profile setup and onboarding. You create and operate the account yourself, in your own legitimate identity, and only on platforms where you meet the location, identity and eligibility requirements.",
+  },
+  {
+    question: "Can you guarantee that I will get tasks?",
+    answer:
+      "No. Task availability and allocation are controlled entirely by each platform and can change at any time. We help you understand the work and prepare well, but no one can honestly guarantee tasks or earnings.",
+  },
+  {
+    question: "Can someone abroad sponsor training for a relative?",
+    answer:
+      "Yes. A sponsor can contact us, choose a service for a family member or someone they support, and pay on their behalf. We then arrange the support directly with the recipient. Sponsoring a service does not guarantee employment, platform acceptance, tasks or income.",
+  },
+  {
+    question: "How do I pay?",
+    answer:
+      "We accept M-Pesa, M-Pesa Till, bank transfer and cryptocurrency. Once your service is confirmed, we share the appropriate payment instructions. We never ask for card details, PINs or passwords.",
+  },
+  {
+    question: "Can you help me understand tasks on Outlier or Handshake AI?",
+    answer:
+      "Yes. Our AI Tasking Guidance helps registered contributors understand task instructions, dashboards, workflows and quality expectations. It is educational support — you remain responsible for completing your own work, in line with the platform’s rules.",
+  },
+  {
+    question: "Do you guarantee platform approval?",
+    answer:
+      "No. Approval and account activation are decided solely by each platform. We are independent and not affiliated with or endorsed by Outlier, Handshake AI or other platforms.",
+  },
+  {
+    question: "How do I get started?",
+    answer:
+      "Browse our services, pick the one that fits, and message us on WhatsApp or through the contact form. We will explain the requirements and next steps, then share payment instructions once the service is confirmed.",
+  },
+];
+
+export const contactFaqs: FAQ[] = [
+  {
+    question: "What should I include in my message?",
+    answer:
+      "The service you’re interested in, which platform (if any) you are using, and a short description of what you need help with. If you’re sponsoring someone, mention where they are based.",
+  },
+  {
+    question: "What will you never ask me for?",
+    answer:
+      "We will never ask for your platform passwords, login or verification codes, bank or M-Pesa PINs, or copies of identity documents through this website.",
+  },
+  {
+    question: "When do I pay?",
+    answer:
+      "Only after we have discussed your needs and confirmed the service. We then share payment instructions for M-Pesa, Till, bank transfer or cryptocurrency.",
+  },
+];
