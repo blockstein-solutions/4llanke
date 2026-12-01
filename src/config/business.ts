@@ -70,6 +70,9 @@ export interface FAQ {
   answer: string;
 }
 
+/** Opening line of every WhatsApp message the site pre-fills. Change it here once. */
+const whatsappGreeting = "Hello Allano™🍉";
+
 export const businessConfig = {
   name: "4LLANKE",
   domain: "https://www.4llanke.app",
@@ -108,6 +111,8 @@ export const businessConfig = {
     /** Business email, e.g. "hello@4llanke.app". Leave "" until it exists. */
     email: "4llanke@gmail.com",
     /** Typical reply window shown on the Contact page. Keep it honest. */
+    /** Opening line used by every pre-filled WhatsApp message. */
+    whatsappGreeting,
     responseNote: "We reply to inquiries as soon as we can during business hours (East Africa Time).",
   },
 
@@ -243,7 +248,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 2000 },
     cta: "Get AI Training",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in your AI Training service priced at KES 2,000. Kindly share more details.",
+      `${whatsappGreeting}, I am interested in your AI Training service priced at KES 2,000. Kindly share more details.`,
     featured: true,
     showOnHome: true,
   },
@@ -267,7 +272,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 3000 },
     cta: "Get Tasking Support",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in AI Tasking Guidance priced at KES 3,000. I would like assistance understanding task instructions and platform workflows.",
+      `${whatsappGreeting}, I am interested in AI Tasking Guidance priced at KES 3,000. I would like assistance understanding task instructions and platform workflows.`,
     featured: true,
     showOnHome: true,
   },
@@ -287,7 +292,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 2000 },
     cta: "Start Onboarding",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in Platform Onboarding assistance priced at KES 2,000. Kindly guide me on how to get started.",
+      `${whatsappGreeting}, I am interested in Platform Onboarding assistance priced at KES 2,000. Kindly guide me on how to get started.`,
     showOnHome: true,
   },
   {
@@ -301,7 +306,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 2000 },
     cta: "Get Guidance",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in BMS & Answers Guidance priced at KES 2,000. Kindly share more information.",
+      `${whatsappGreeting}, I am interested in BMS & Answers Guidance priced at KES 2,000. Kindly share more information.`,
   },
   {
     slug: "account-setup-assistance",
@@ -324,7 +329,7 @@ export const services: Service[] = [
     price: { currency: "USD", amount: 100 },
     cta: "Request Account Setup Assistance",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in Account Setup Assistance priced at USD 100. I would like to understand the requirements and process.",
+      `${whatsappGreeting}, I am interested in Account Setup Assistance priced at USD 100. I would like to understand the requirements and process.`,
   },
   {
     slug: "cv-preparation",
@@ -336,7 +341,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 1000 },
     cta: "Get Your CV",
     whatsappMessage:
-      "Hello 4LLANKE, I would like to get my professional CV prepared. I am interested in your CV Preparation service priced at KES 1,000.",
+      `${whatsappGreeting}, I would like to get my professional CV prepared. I am interested in your CV Preparation service priced at KES 1,000.`,
     showOnHome: true,
   },
   {
@@ -353,7 +358,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 500 },
     cta: "Request a Referral",
     whatsappMessage:
-      "Hello 4LLANKE, I am interested in Direct Project Referrals priced at KES 500. Kindly let me know if there are currently any eligible opportunities available.",
+      `${whatsappGreeting}, I am interested in Direct Project Referrals priced at KES 500. Kindly let me know if there are currently any eligible opportunities available.`,
   },
   {
     slug: "one-on-one-consultation",
@@ -372,7 +377,7 @@ export const services: Service[] = [
     price: { currency: "KES", amount: 1000 },
     cta: "Book a Consultation",
     whatsappMessage:
-      "Hello 4LLANKE, I would like to book a One-on-One Consultation priced at KES 1,000. Kindly share the available options.",
+      `${whatsappGreeting}, I would like to book a One-on-One Consultation priced at KES 1,000. Kindly share the available options.`,
     showOnHome: true,
   },
 ];

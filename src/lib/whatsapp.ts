@@ -25,7 +25,7 @@ export function createWhatsAppLink(message: string): string | null {
 
 export function createGeneralInquiry(message?: string): string | null {
   return createWhatsAppLink(
-    message?.trim() || `Hello ${businessConfig.name}, I would like to learn more about your services.`,
+    message?.trim() || `${businessConfig.contacts.whatsappGreeting}, I found you on ${new URL(businessConfig.domain).host.replace(/^www\./, "")} and would like to learn more about your services. I'm interested in: `,
   );
 }
 
@@ -43,7 +43,7 @@ export interface SponsorDetails {
 export function buildSponsorMessage(d: SponsorDetails = {}): string {
   const line = (label: string, v?: string) => `${label}: ${v?.trim() ? v.trim() : "—"}`;
   return [
-    `Hello ${businessConfig.name}, I would like to sponsor a service for someone.`,
+    `${businessConfig.contacts.whatsappGreeting}, I would like to sponsor a service for someone.`,
     "",
     line("My name", d.sponsorName),
     line("I am contacting you from", d.sponsorCountry),
@@ -70,7 +70,7 @@ export interface ContactFormMessage {
 
 export function buildContactFormMessage(d: ContactFormMessage): string {
   const lines = [
-    `Hello ${businessConfig.name}, I'm reaching out via your website.`,
+    `${businessConfig.contacts.whatsappGreeting}, I'm reaching out via your website.`,
     "",
     `Name: ${d.name}`,
     `Email: ${d.email}`,
