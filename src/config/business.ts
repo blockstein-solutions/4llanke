@@ -181,7 +181,7 @@ export const businessConfig = {
       "Through his work, Allano aims to make AI training and online work more accessible by helping people understand the platforms, navigate onboarding processes, build the right skills, and approach digital opportunities with realistic expectations. His philosophy is simple: learn the process, understand the opportunity, and work smart.",
     ] as string[],
     /** Path under /public, e.g. "/images/founder.jpg". */
-    image: "",
+    image: "/images/founder.jpg",
     /** Short, factual experience points. */
     experience: [
       "Remote work and AI tasking since 2023",
