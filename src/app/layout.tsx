@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { businessConfig } from "@/config/business";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { AnalyticsEvents } from "@/components/shared/AnalyticsEvents";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { organizationJsonLd } from "@/lib/seo";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-KE">
       <body>
         <SiteShell>{children}</SiteShell>
+        <AnalyticsEvents />
         <JsonLd data={organizationJsonLd()} />
       </body>
     </html>

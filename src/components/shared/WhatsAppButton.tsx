@@ -61,6 +61,7 @@ export function WhatsAppButton({
       size={size}
       className={className}
       data-whatsapp="link"
+      data-service={service?.slug ?? "general"}
       aria-label={`${label} (opens WhatsApp)`}
     >
       {showIcon && <WhatsAppIcon className="h-4 w-4" />}
