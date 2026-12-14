@@ -23,10 +23,23 @@ export function createWhatsAppLink(message: string): string | null {
   return text ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : `https://wa.me/${number}`;
 }
 
+export function buildGeneralInquiryMessage(): string {
+  const host = new URL(businessConfig.domain).host;
+  return [
+    `${businessConfig.contacts.whatsappGreeting},`,
+    "",
+    `I found you through ${host} and I'd like to get started.`,
+    "",
+    "Service: AI Training (KES 2,000) / Platform Onboarding (KES 2,000) / One-on-One Consultation (KES 1,000)",
+    "My level: Complete beginner / Already have an Outlier or Handshake AI account",
+    "",
+    "Please confirm availability, requirements, and next steps.",
+    "Thank you!",
+  ].join("\n");
+}
+
 export function createGeneralInquiry(message?: string): string | null {
-  return createWhatsAppLink(
-    message?.trim() || `${businessConfig.contacts.whatsappGreeting}, I found you on ${new URL(businessConfig.domain).host.replace(/^www\./, "")} and would like to learn more about your services. I'm interested in: `,
-  );
+  return createWhatsAppLink(message?.trim() || buildGeneralInquiryMessage());
 }
 
 export function createServiceInquiry(service: Pick<Service, "whatsappMessage">): string | null {
