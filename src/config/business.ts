@@ -71,7 +71,7 @@ export interface FAQ {
 }
 
 /** Opening line of every WhatsApp message the site pre-fills. Change it here once. */
-const whatsappGreeting = "Hello Allano™🍉";
+const whatsappGreeting = "Hello Allano™ 🍉";
 
 export const businessConfig = {
   name: "4LLANKE",
