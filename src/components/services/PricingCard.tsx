@@ -26,7 +26,7 @@ export function PricingCard({ service, icon: Icon, index }: { service: Service; 
         <ArrowUpRight className="h-5 w-5 text-body transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-500" aria-hidden />
       </div>
       <div className="relative z-10 mt-5">
-        <WhatsAppButton service={service} label={service.cta} variant="secondary" size="sm" className="w-full" />
+        <WhatsAppButton service={service} label={service.cta} variant="primary" size="md" className="w-full" />
       </div>
     </article>
   );

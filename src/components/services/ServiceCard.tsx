@@ -66,7 +66,7 @@ export function ServiceCard({ service, className }: { service: Service; classNam
         <WhatsAppButton
           service={service}
           label={service.cta}
-          variant={service.featured ? "primary" : "secondary"}
+          variant="primary"
           className="mt-4 w-full whitespace-normal text-center"
         />
       </div>
