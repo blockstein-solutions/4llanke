@@ -13,7 +13,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata = pageMetadata({
   title: "Services & Pricing",
   description:
-    "AI training, AI tasking guidance, Outlier and Handshake AI onboarding guidance, CV preparation and consultations — with transparent prices in KES and USD.",
+    "AI training, vibecoding training, AI tasking guidance, Outlier and Handshake AI onboarding guidance, CV preparation and consultations — with transparent prices in KES and USD.",
   path: "/services",
 });
 
@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services & pricing"
         title="Clear services. Clear prices."
-        description="Eight focused services to help you learn about AI training work, get onboarded properly, and navigate platform workflows — each with a fixed fee shown upfront."
+        description={`${services.length} focused services to help you learn AI skills, get onboarded properly, and navigate platform workflows — each with a fixed fee shown upfront.`}
       >
         <nav aria-label="Service categories" className="flex flex-wrap gap-2">
           {serviceCategories.map((c) => (

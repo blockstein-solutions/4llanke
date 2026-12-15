@@ -15,7 +15,7 @@ export const steps: Step[] = [
     title: "Explore our services",
     short: "Browse what we offer and see every price upfront.",
     body: "Browse the services and identify the support you need.",
-    points: ["All eight services and prices are listed openly", "Not sure? A consultation helps you decide"],
+    points: ["Every service and its price is listed openly", "Not sure? A consultation helps you decide"],
     icon: Search,
   },
   {

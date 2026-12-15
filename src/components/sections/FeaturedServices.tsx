@@ -27,7 +27,7 @@ export function FeaturedServices() {
             description="From your first lesson on AI training to understanding live task workflows — choose the support that fits where you are."
           />
           <ButtonLink href="/services" variant="secondary" className="self-start md:self-auto">
-            All 8 services <ArrowRight className="h-4 w-4" aria-hidden />
+            All {services.length} services <ArrowRight className="h-4 w-4" aria-hidden />
           </ButtonLink>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">

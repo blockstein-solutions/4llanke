@@ -99,6 +99,9 @@ export const businessConfig = {
       "AI tasking guidance",
       "AI freelancing support Africa",
       "AI remote work training",
+      "Vibecoding training Kenya",
+      "Learn vibecoding",
+      "AI prompt writing course",
     ],
   },
 
@@ -218,7 +221,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "training",
     label: "Training & Education",
-    blurb: "Build a clear understanding of AI training work and how the industry operates.",
+    blurb: "Build practical AI skills — from how AI training work operates to building with AI yourself.",
   },
   {
     id: "onboarding",
@@ -380,6 +383,30 @@ export const services: Service[] = [
       `${whatsappGreeting}, I would like to book a One-on-One Consultation priced at KES 1,000. Kindly share the available options.`,
     showOnHome: true,
   },
+  {
+    slug: "vibecoding-training",
+    category: "training",
+    title: "Vibecoding Training",
+    summary: "Learn to build apps and websites by prompting AI — no coding background needed.",
+    description:
+      "Practical, hands-on training in vibecoding: building real software by describing what you want to an AI coding assistant. You learn how to write clear prompts, guide the AI step by step, fix problems when things break, and turn the skill into something you can offer to clients.",
+    includes: [
+      "How to write clear, effective prompts",
+      "Turning an idea into a working app or website with AI tools",
+      "Planning features and structuring a project",
+      "Debugging and fixing errors with AI",
+      "Putting your project online",
+      "Offering vibecoding as a freelance skill",
+    ],
+    notes: [
+      "This is training in a skill. Income and client work depend on your own effort and the market, and are not guaranteed.",
+    ],
+    price: { currency: "USD", amount: 50 },
+    cta: "Learn Vibecoding",
+    whatsappMessage:
+      `${whatsappGreeting}, I am interested in Vibecoding Training priced at USD 50. Kindly share more details on how it works and how to get started.`,
+    showOnHome: true,
+  },
 ];
 
 /* ─────────────────────────────── FAQ ─────────────────────────────── */
@@ -393,7 +420,7 @@ export const faqs: FAQ[] = [
   {
     question: "What services does 4LLANKE offer?",
     answer:
-      "We offer AI training, AI tasking guidance, platform onboarding guidance, BMS & Answers guidance, account setup assistance for eligible applicants, professional CV preparation, direct project referrals where permitted, and one-on-one consultations. All prices are listed on our Services page.",
+      "We offer AI training, AI tasking guidance, platform onboarding guidance, BMS & Answers guidance, account setup assistance for eligible applicants, professional CV preparation, direct project referrals where permitted, one-on-one consultations, and Vibecoding Training. All prices are listed on our Services page.",
   },
   {
     question: "Do I need an existing AI platform account?",
