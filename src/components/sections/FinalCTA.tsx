@@ -13,7 +13,7 @@ export function FinalCTA({
       <div className="container-page">
         <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-14 text-center sm:px-12 sm:py-20">
           <div aria-hidden className="bg-grid-dark mask-radial absolute inset-0 -z-10" />
-          <div aria-hidden className="absolute -bottom-40 left-1/2 -z-10 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand-500/35 blur-[100px]" />
+          <div aria-hidden className="absolute -bottom-56 left-1/2 -z-10 h-[28rem] w-[56rem] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-500)_42%,transparent),transparent)]" />
           <h2 id="cta-title" className="mx-auto max-w-2xl text-3xl font-semibold text-white sm:text-5xl">
             {title}
           </h2>

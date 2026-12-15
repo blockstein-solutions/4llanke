@@ -53,7 +53,7 @@ export default function AboutPage() {
           </div>
           <aside className="on-dark relative overflow-hidden rounded-[2rem] bg-ink-950 p-8 lg:col-span-5 lg:self-start" aria-labelledby="mission-title">
             <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-70" />
-            <div aria-hidden className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-brand-500/30 blur-[80px]" />
+            <div aria-hidden className="absolute -top-32 -right-32 h-80 w-80 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-500)_38%,transparent),transparent)]" />
             <div className="relative">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-white">
                 <Target className="h-5 w-5" aria-hidden />

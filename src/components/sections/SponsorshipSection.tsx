@@ -5,7 +5,7 @@ export function SponsorshipSection() {
   return (
     <section id="sponsor" aria-labelledby="sponsor-title" className="on-dark relative isolate overflow-hidden bg-ink-950 py-20 sm:py-28">
       <div aria-hidden className="bg-grid-dark mask-radial absolute inset-0 -z-10 opacity-60" />
-      <div aria-hidden className="absolute top-1/3 right-[-10%] -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-[120px]" />
+      <div aria-hidden className="absolute top-1/3 right-[-10%] -z-10 -mt-20 -mr-20 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-cyan-400)_14%,transparent),transparent)]" />
       <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <p className="eyebrow flex items-center gap-2 text-cyan-300">

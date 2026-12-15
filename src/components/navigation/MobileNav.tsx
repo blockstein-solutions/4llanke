@@ -63,7 +63,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
     >
       <div
         onClick={close}
-        className={cn("absolute inset-0 bg-ink-950/70 backdrop-blur-sm transition-opacity duration-300", open ? "opacity-100" : "opacity-0")}
+        className={cn("absolute inset-0 bg-ink-950/80 transition-opacity duration-300", open ? "opacity-100 backdrop-blur-sm" : "opacity-0")}
       />
       <div
         ref={panelRef}

@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="on-dark relative isolate overflow-hidden bg-ink-950 pt-28 pb-16 sm:pt-36 lg:pt-40 lg:pb-28">
       <div aria-hidden className="bg-grid-dark mask-radial absolute inset-0 -z-10 opacity-80" />
-      <div aria-hidden className="absolute top-[-20%] left-[-10%] -z-10 h-[34rem] w-[34rem] rounded-full bg-brand-600/20 blur-[140px]" />
+      <div aria-hidden className="absolute top-[-20%] left-[-10%] -z-10 -mt-20 -ml-20 h-[44rem] w-[44rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-600)_28%,transparent),transparent)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-ink-950" />
 
       <div className="container-page grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">

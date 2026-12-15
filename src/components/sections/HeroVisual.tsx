@@ -39,7 +39,7 @@ export function HeroVisual() {
       </svg>
 
       {/* main workspace */}
-      <div className="absolute top-[13%] left-[7%] w-[78%] rounded-2xl bg-ink-900/90 p-1 shadow-glow ring-1 ring-white/10 backdrop-blur-md motion-safe:animate-rise sm:left-[9%]">
+      <div className="absolute top-[13%] left-[7%] w-[78%] rounded-2xl bg-ink-900/90 p-1 shadow-glow ring-1 ring-white/10 motion-safe:animate-rise sm:left-[9%]">
         <div className="flex items-center justify-between rounded-t-xl px-3.5 py-2.5">
           <div className="flex gap-1.5">
             <span className="h-2 w-2 rounded-full bg-white/15" />
@@ -96,7 +96,7 @@ export function HeroVisual() {
       </div>
 
       {/* onboarding path */}
-      <div className="absolute top-[2%] right-0 w-[44%] rounded-2xl bg-white p-3.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] motion-safe:animate-float sm:right-[-2%] sm:w-[40%]">
+      <div className="absolute top-[2%] right-0 w-[44%] rounded-2xl bg-white p-3.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] sm:motion-safe:animate-float sm:right-[-2%] sm:w-[40%]">
         <div className="flex items-center gap-2">
           <span className="grid h-6 w-6 place-items-center rounded-lg bg-brand-50 text-brand-600">
             <GraduationCap className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function HeroVisual() {
       </div>
 
       {/* human support */}
-      <div className="absolute bottom-[3%] left-0 w-[58%] rounded-2xl bg-white/95 p-3.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur motion-safe:animate-float [animation-delay:-3s] sm:bottom-[6%] sm:left-[-3%] sm:w-[52%]">
+      <div className="absolute bottom-[3%] left-0 w-[58%] rounded-2xl bg-white p-3.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] sm:motion-safe:animate-float [animation-delay:-3s] sm:bottom-[6%] sm:left-[-3%] sm:w-[52%]">
         <div className="flex items-start gap-2.5">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-950 text-cyan-300">
             <UserRound className="h-4 w-4" />
@@ -146,10 +146,10 @@ export function HeroVisual() {
 
       {/* learning + CV chips */}
       <div className="absolute right-[2%] bottom-[0%] flex flex-col items-end gap-2 sm:bottom-[1%]">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-800/90 px-3 py-1.5 text-[0.65rem] font-medium text-slate-200 ring-1 ring-white/10 backdrop-blur">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-800/90 px-3 py-1.5 text-[0.65rem] font-medium text-slate-200 ring-1 ring-white/10">
           <BookOpenCheck className="h-3.5 w-3.5 text-cyan-300" /> Module: Quality guidelines
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-800/90 px-3 py-1.5 text-[0.65rem] font-medium text-slate-200 ring-1 ring-white/10 backdrop-blur">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-800/90 px-3 py-1.5 text-[0.65rem] font-medium text-slate-200 ring-1 ring-white/10">
           <FileText className="h-3.5 w-3.5 text-cyan-300" /> CV tailored for remote roles
         </span>
       </div>

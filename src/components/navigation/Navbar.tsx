@@ -26,7 +26,7 @@ export function Navbar() {
         className={cn(
           "mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-4 rounded-2xl px-3 pl-4 transition-all duration-300 sm:px-4 sm:pl-5",
           scrolled
-            ? "bg-ink-950/85 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.6)] ring-1 ring-white/10 backdrop-blur-xl"
+            ? "bg-ink-950 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.6)] ring-1 ring-white/10 lg:bg-ink-950/85 lg:backdrop-blur-xl"
             : "bg-transparent",
         )}
       >

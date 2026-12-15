@@ -29,7 +29,7 @@ export function SponsorForm() {
   ];
 
   return (
-    <div className="rounded-3xl bg-ink-900/80 p-5 ring-1 ring-white/10 backdrop-blur sm:p-7">
+    <div className="rounded-3xl bg-ink-900/90 p-5 ring-1 ring-white/10 sm:p-7">
       <div className="flex items-center justify-between">
         <p className="font-display font-semibold text-white">Sponsorship inquiry</p>
         <span className="font-mono text-[0.65rem] tracking-wider text-slate-400 uppercase">All fields optional</span>
