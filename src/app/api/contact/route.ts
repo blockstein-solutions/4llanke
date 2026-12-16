@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { services } from "@/config/business";
 import { validateContactForm, type ContactFormValues } from "@/lib/validation";
 
 /**
@@ -16,6 +17,31 @@ import { validateContactForm, type ContactFormValues } from "@/lib/validation";
  */
 
 export const runtime = "nodejs";
+
+/** Generous for a full form (2,000-character message), far below the platform default. */
+const MAX_BODY_BYTES = 16_000;
+const ALLOWED_SERVICES = new Set<string>([...services.map((s) => s.title), "General inquiry"]);
+
+const reject = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status });
+
+/** Reads the body, giving up as soon as it passes the limit. */
+async function readLimited(req: Request): Promise<string | null> {
+  const reader = req.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
 
 async function deliver(data: ContactFormValues): Promise<boolean> {
   // Example (Resend):
@@ -36,26 +62,41 @@ async function deliver(data: ContactFormValues): Promise<boolean> {
 }
 
 export async function POST(req: Request) {
-  let body: Partial<ContactFormValues> & { company?: string };
+  // Browsers send Origin on cross-site POSTs; refuse other sites submitting this form.
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  if (origin && URL.parse(origin)?.host !== host) return reject(403, "Forbidden");
+  if (!req.headers.get("content-type")?.startsWith("application/json")) return reject(415, "Expected JSON");
+
+  const raw = await readLimited(req);
+  if (raw === null) return reject(413, "Request too large");
+
+  let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return reject(400, "Invalid JSON");
+    body = parsed as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
+    return reject(400, "Invalid JSON");
   }
 
   // Honeypot: silently accept bot submissions without delivering them.
   if (body.company) return NextResponse.json({ ok: true });
 
+  // Anything that isn't a string is treated as empty, so validation rejects it.
+  const text = (v: unknown) => (typeof v === "string" ? v : "");
+
   const values: ContactFormValues = {
-    name: String(body.name ?? ""),
-    email: String(body.email ?? ""),
-    phone: String(body.phone ?? ""),
-    service: String(body.service ?? ""),
-    message: String(body.message ?? ""),
-    isSponsoring: Boolean(body.isSponsoring),
-    recipientLocation: String(body.recipientLocation ?? ""),
+    name: text(body.name),
+    email: text(body.email),
+    phone: text(body.phone),
+    service: text(body.service),
+    message: text(body.message),
+    isSponsoring: body.isSponsoring === true,
+    recipientLocation: text(body.recipientLocation),
   };
   const errors = validateContactForm(values);
+  if (values.service && !ALLOWED_SERVICES.has(values.service)) errors.service = "Please choose a listed service.";
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const delivered = await deliver(values);

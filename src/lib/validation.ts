@@ -30,7 +30,7 @@ export function validateContactForm(v: ContactFormValues): ContactFormErrors {
   else if (name.length > LIMITS.name) e.name = `Please keep your name under ${LIMITS.name} characters.`;
 
   if (!v.email.trim()) e.email = "Please enter your email address.";
-  else if (!isValidEmail(v.email)) e.email = "Please enter a valid email address (e.g. name@example.com).";
+  else if (v.email.trim().length > LIMITS.email || !isValidEmail(v.email)) e.email = "Please enter a valid email address (e.g. name@example.com).";
 
   if (v.phone.trim() && !PHONE_RE.test(v.phone.trim()))
     e.phone = "Please enter a valid phone number, including country code if outside Kenya.";
@@ -40,11 +40,11 @@ export function validateContactForm(v: ContactFormValues): ContactFormErrors {
   const msg = v.message.trim();
   if (!msg) e.message = "Please tell us briefly how we can help.";
   else if (msg.length < 10) e.message = "Please add a little more detail (at least 10 characters).";
-  else if (msg.length > LIMITS.message) e.message = `Please keep your message under ${LIMITS.message} characters.`;
+  else if (v.message.length > LIMITS.message) e.message = `Please keep your message under ${LIMITS.message} characters.`;
   else if (CREDENTIAL_RE.test(msg))
     e.message = "Please don’t include passwords, PINs or verification codes. We will never ask for them.";
 
-  if (v.isSponsoring && v.recipientLocation.length > LIMITS.recipientLocation)
+  if (v.recipientLocation.length > LIMITS.recipientLocation)
     e.recipientLocation = "Please keep this short.";
 
   return e;
