@@ -12,7 +12,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
   align-items: center;
   gap: clamp(2.5rem, 7vw, 7rem);
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-top: clamp(6.75rem, 10vw, 8.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
 }
 
 .heroLabel {

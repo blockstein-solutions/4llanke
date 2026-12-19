@@ -93,7 +93,7 @@ export default function VibecodePage() {
               <PurchaseButton />
               <ButtonLink
                 href={sample}
-                external={false}
+                external
                 target="_blank"
                 rel="noopener noreferrer"
                 variant={checkout.href ? "outlineLight" : "light"}
@@ -139,7 +139,7 @@ export default function VibecodePage() {
             <h3>Read four pages for free</h3>
             <p>See the problem checklist, a copy-ready prompt and the brief for a first app workflow.</p>
           </div>
-          <ButtonLink href={sample} external={false} target="_blank" rel="noopener noreferrer" variant="secondary">
+          <ButtonLink href={sample} external target="_blank" rel="noopener noreferrer" variant="secondary">
             <FileText aria-hidden="true" size={18} />
             Open sample PDF
           </ButtonLink>
