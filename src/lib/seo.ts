@@ -38,7 +38,7 @@ export function organizationJsonLd() {
     logo: absoluteUrl("/icon.svg"),
     image: absoluteUrl("/opengraph-image"),
     address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
-    areaServed: [{ "@type": "Country", name: "Kenya" }, { "@type": "Place", name: "Africa" }],
+    areaServed: [{ "@type": "Country", name: "Kenya" }, { "@type": "Place", name: "Africa" }, { "@type": "Place", name: "Worldwide" }],
     ...(email ? { email } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     hasOfferCatalog: {

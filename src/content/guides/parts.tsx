@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { services } from "@/config/business";
-import { formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 /** Link to a service with its current catalog price, e.g. "Platform Onboarding (KES 2,000)". */
 export function ServiceLink({ slug }: { slug: string }) {
@@ -26,10 +26,11 @@ export function Ext({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-export function Table({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+/** Wide tables scroll sideways on phones. Use `compact` when the cells are short enough to fit. */
+export function Table({ caption, head, rows, compact }: { caption: string; head: string[]; rows: ReactNode[][]; compact?: boolean }) {
   return (
     <div className="overflow-x-auto rounded-2xl ring-1 ring-mist-200" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-[36rem] text-left text-sm">
+      <table className={cn("w-full text-left text-sm", compact ? "[&_td]:px-2 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4" : "min-w-[36rem]")}>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-mist-50 text-heading">
           <tr>

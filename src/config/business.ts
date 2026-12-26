@@ -47,8 +47,8 @@ export interface Service {
     title: string;
     metaDescription: string;
     heading: string;
-    /** Who the service suits. */
-    suits: string[];
+    /** Who the service suits. Section is hidden when omitted. */
+    suits?: string[];
     /** What the customer gets. Falls back to `includes` when omitted. */
     gets?: string[];
     /** Show the notice about platform country rules. */
@@ -106,7 +106,7 @@ export const businessConfig = {
   seo: {
     title: "4LLANKE | AI Training, Outlier & Handshake Onboarding in Kenya",
     description:
-      "AI training, platform onboarding guidance, tasking support and CV preparation from Nairobi, Kenya. Clear prices from KES 500, payable by M-Pesa.",
+      "Remote work and AI training guidance for people in Kenya and worldwide: platform onboarding, tasking support, CVs and vibecoding. Clear prices from KES 500.",
     keywords: [
       "AI training Kenya",
       "AI freelancing Kenya",
@@ -286,7 +286,7 @@ export const services: Service[] = [
         "How to navigate the AI freelancing ecosystem and compare platforms",
         "Realistic expectations about eligibility, task availability and pay",
       ],
-      guides: ["best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
+      guides: ["remote-ai-training-jobs-by-country", "best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
     },
   },
   {
@@ -370,18 +370,8 @@ export const services: Service[] = [
       `${whatsappGreeting}, I am interested in BMS & Answers Guidance priced at KES 2,000. Kindly share more information.`,
     page: {
       title: "BMS & Answers Guidance",
-      metaDescription: "Guidance on navigating BMS and Answers resources effectively and within platform rules. KES 2,000, payable by M-Pesa. Ask us before you pay.",
-      heading: "BMS & Answers Guidance: use resources within the rules",
-      suits: [
-        "You work with BMS or Answers resources and want to understand how to navigate them",
-        "You want to know what appropriate use looks like under your platform’s rules",
-      ],
-      gets: [
-        "An explanation of BMS and Answers resources and how to navigate them",
-        "Guidance on using them effectively",
-        "Guidance on appropriate use within the rules that apply to your platform",
-      ],
-      eligibilityNotice: true,
+      metaDescription: "Guidance on understanding and using BMS and Answers resources effectively and within applicable platform rules. KES 2,000, payable by M-Pesa.",
+      heading: "BMS & Answers Guidance",
       guides: ["how-to-pass-ai-training-assessments"],
     },
   },
@@ -510,7 +500,7 @@ export const services: Service[] = [
         "You have a specific problem you want to talk through",
         "You are abroad and planning support for someone in Kenya",
       ],
-      guides: ["best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
+      guides: ["remote-ai-training-jobs-by-country", "best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
     },
   },
   {

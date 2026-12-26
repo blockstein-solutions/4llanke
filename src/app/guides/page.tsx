@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { PageHeader } from "@/components/shared/PageHeader";
 
 export const metadata = pageMetadata({
-  title: "AI Training & Remote Work Guides",
+  title: "Remote Work & AI Training Guides",
   description:
-    "Plain guides to AI training work from Kenya and abroad: Outlier and Handshake AI rules, platforms open to Kenya, assessments, CVs, M-Pesa and vibecoding.",
+    "Plain guides to remote work and AI training for Kenya and worldwide: which platforms accept your country, assessments, CVs, getting paid and vibecoding.",
   path: "/guides",
 });
 
@@ -17,7 +17,7 @@ export default function GuidesPage() {
     <>
       <PageHeader
         eyebrow="Guides"
-        title="AI training and remote work, explained plainly"
+        title="Remote work and AI training, explained plainly"
         description="What each platform requires, who it accepts and how the money reaches you. Platform rules are checked against official pages and dated."
       >
         <Breadcrumbs

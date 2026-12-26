@@ -12,7 +12,7 @@ export const platformsKenya: Guide = {
   published: "2026-12-26",
   updated: "2026-12-26",
   services: ["platform-onboarding", "ai-training", "cv-preparation"],
-  related: ["how-to-join-outlier-ai-kenya", "ai-training-cv-checklist", "mpesa-remote-work-kenya"],
+  related: ["remote-ai-training-jobs-by-country", "ai-training-cv-checklist", "mpesa-remote-work-kenya"],
   quickAnswer: (
     <>
       <p>

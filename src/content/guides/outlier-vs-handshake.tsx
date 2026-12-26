@@ -12,7 +12,7 @@ export const outlierVsHandshake: Guide = {
   published: "2026-12-26",
   updated: "2026-12-26",
   services: ["platform-onboarding", "ai-tasking-guidance", "one-on-one-consultation"],
-  related: ["how-to-join-outlier-ai-kenya", "handshake-ai-onboarding-requirements", "best-ai-training-platforms-kenya"],
+  related: ["remote-ai-training-jobs-by-country", "how-to-join-outlier-ai-kenya", "handshake-ai-onboarding-requirements"],
   quickAnswer: (
     <>
       <p>

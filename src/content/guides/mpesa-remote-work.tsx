@@ -12,7 +12,7 @@ export const mpesaRemoteWork: Guide = {
   published: "2026-12-26",
   updated: "2026-12-26",
   services: ["ai-training", "one-on-one-consultation", "vibecoding-training"],
-  related: ["best-ai-training-platforms-kenya", "ai-training-cv-checklist", "what-is-vibecoding-training"],
+  related: ["best-ai-training-platforms-kenya", "ai-training-cv-checklist", "remote-ai-training-jobs-by-country"],
   quickAnswer: (
     <>
       <p>

@@ -62,6 +62,7 @@ export default async function ServicePage({ params }: Props) {
             <div>
               <h2 className="text-2xl font-semibold sm:text-3xl">What you get</h2>
               <p className="mt-4 leading-relaxed">{service.description}</p>
+              {gets.length > 0 && (
               <ul className="mt-6 grid gap-3">
                 {gets.map((g) => (
                   <li key={g} className="flex gap-3">
@@ -70,8 +71,10 @@ export default async function ServicePage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              )}
             </div>
 
+            {service.page.suits && (
             <div>
               <h2 className="text-2xl font-semibold sm:text-3xl">Who it suits</h2>
               <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed">
@@ -80,6 +83,7 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </ul>
             </div>
+            )}
 
             {service.page.eligibilityNotice && (
               <div className="rounded-3xl bg-brand-50 p-6 ring-1 ring-brand-100">
