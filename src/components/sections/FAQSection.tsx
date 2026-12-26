@@ -1,5 +1,6 @@
 import { faqs } from "@/config/business";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { FAQAccordion } from "./FAQAccordion";
 
@@ -15,7 +16,12 @@ export function FAQSection() {
               title="Honest answers to common questions"
               description="If your question isn’t here, ask us directly — we’ll give you a straight answer."
             />
-            <WhatsAppButton label="Ask a Question" fallbackLabel="Ask a Question" variant="secondary" className="mt-8" />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <WhatsAppButton label="Ask a Question" fallbackLabel="Ask a Question" variant="secondary" />
+              <ButtonLink href="/faq" variant="ghost">
+                See all FAQs
+              </ButtonLink>
+            </div>
           </div>
         </div>
         <div className="lg:col-span-8">

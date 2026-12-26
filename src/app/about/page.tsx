@@ -12,7 +12,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "4LLANKE is a Kenya-based AI training and freelancing support initiative helping people across Africa understand and navigate legitimate AI training opportunities.",
+    "4LLANKE is an AI training and freelancing support initiative based in Nairobi, Kenya, helping people understand and navigate legitimate AI training work.",
   path: "/about",
 });
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
       <section aria-labelledby="who-title" className="bg-white py-20 sm:py-28">
         <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHeading id="who-title" eyebrow="Who we are" title="An AI training and freelancing support initiative, based in Kenya" />
+            <SectionHeading id="who-title" eyebrow="Who we are" title="An AI training and freelancing support initiative, based in Nairobi, Kenya" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed">
               {more.map((p) => (
                 <p key={p}>{p}</p>
@@ -48,6 +48,10 @@ export default function AboutPage() {
               <p>
                 The AI training industry is growing quickly, but it can be confusing — unfamiliar platforms, detailed guidelines,
                 assessments and eligibility rules. We exist to make that landscape clearer.
+              </p>
+              <p>
+                We are based in Nairobi and work with clients online, in Kenya and abroad. Most services are priced in Kenya shillings and can
+                be paid by M-Pesa. Bank transfer and cryptocurrency are available for sponsors overseas.
               </p>
             </div>
           </div>

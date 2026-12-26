@@ -32,7 +32,7 @@ export function PricingPreview() {
               {list.map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href={`/services#${s.slug}`}
+                    href={`/services/${s.slug}`}
                     className="group flex items-center gap-4 px-6 py-5 transition hover:bg-white focus-visible:bg-white"
                   >
                     <div className="min-w-0 flex-1">

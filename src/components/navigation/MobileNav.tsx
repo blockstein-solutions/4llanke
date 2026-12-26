@@ -73,7 +73,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
         aria-label="Site menu"
         inert={!open}
         className={cn(
-          "absolute inset-x-3 top-3 overflow-hidden rounded-3xl bg-ink-900 ring-1 ring-white/10 shadow-2xl transition-all duration-300 ease-out",
+          "absolute inset-x-3 top-3 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl bg-ink-900 ring-1 ring-white/10 shadow-2xl transition-all duration-300 ease-out",
           open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0",
         )}
       >

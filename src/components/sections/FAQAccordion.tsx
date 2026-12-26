@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import type { FAQ } from "@/config/business";
@@ -72,7 +73,14 @@ export function FAQAccordion({ items, defaultOpen = 0 }: { items: FAQ[]; default
             </h3>
             <div id={panelId} role="region" aria-labelledby={btnId} className="accordion-panel" data-open={isOpen} inert={!isOpen}>
               <div>
-                <p className="pr-10 pb-6 leading-relaxed">{item.answer}</p>
+                <div className="pr-10 pb-6 leading-relaxed">
+                  <p>{item.answer}</p>
+                  {item.link && (
+                    <Link href={item.link.href} className="mt-2 inline-block font-semibold text-brand-600 underline underline-offset-4">
+                      {item.link.label}
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>

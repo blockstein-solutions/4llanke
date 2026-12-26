@@ -16,7 +16,7 @@ export function PricingCard({ service, icon: Icon, index }: { service: Service; 
         <span className="font-mono text-xs text-body/70">/{String(index + 1).padStart(2, "0")}</span>
       </div>
       <h3 className="mt-6 text-lg font-semibold">
-        <Link href={`/services#${service.slug}`} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
+        <Link href={`/services/${service.slug}`} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
           {service.title}
         </Link>
       </h3>

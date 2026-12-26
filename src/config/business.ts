@@ -41,6 +41,21 @@ export interface Service {
   featured?: boolean;
   /** Shown on the homepage featured grid / price preview. */
   showOnHome?: boolean;
+  /** Content for the service's own page at /services/<slug>. */
+  page: {
+    /** Browser/search title, without the "| 4LLANKE" suffix. */
+    title: string;
+    metaDescription: string;
+    heading: string;
+    /** Who the service suits. */
+    suits: string[];
+    /** What the customer gets. Falls back to `includes` when omitted. */
+    gets?: string[];
+    /** Show the notice about platform country rules. */
+    eligibilityNotice?: boolean;
+    /** Slugs of related guides in src/content/guides. */
+    guides: string[];
+  };
 }
 
 export interface PaymentMethod {
@@ -68,6 +83,8 @@ export interface Testimonial {
 export interface FAQ {
   question: string;
   answer: string;
+  /** Optional link shown under the answer. */
+  link?: { href: string; label: string };
 }
 
 /** Opening line of every WhatsApp message the site pre-fills. Change it here once. */
@@ -77,7 +94,7 @@ export const businessConfig = {
   name: "4LLANKE",
   domain: "https://www.4llanke.app",
   tagline: "Learn. Qualify. Navigate. Grow.",
-  location: "Kenya",
+  location: "Nairobi, Kenya",
   description:
     "4LLANKE is an AI training and freelancing support initiative focused on helping individuals understand and navigate opportunities in the growing AI training industry.",
   descriptionLong: [
@@ -87,9 +104,9 @@ export const businessConfig = {
   ],
 
   seo: {
-    title: "4LLANKE | AI Training & Freelancing Support",
+    title: "4LLANKE | AI Training, Outlier & Handshake Onboarding in Kenya",
     description:
-      "Get practical AI training, AI platform onboarding assistance, tasking guidance, CV preparation, and personalized support with 4LLANKE.",
+      "AI training, platform onboarding guidance, tasking support and CV preparation from Nairobi, Kenya. Clear prices from KES 500, payable by M-Pesa.",
     keywords: [
       "AI training Kenya",
       "AI freelancing Kenya",
@@ -254,6 +271,23 @@ export const services: Service[] = [
       `${whatsappGreeting}, I am interested in your AI Training service priced at KES 2,000. Kindly share more details.`,
     featured: true,
     showOnHome: true,
+    page: {
+      title: "AI Training Course in Kenya",
+      metaDescription: "Learn how AI training work operates, what platforms expect and how to choose one that accepts your country. KES 2,000, payable by M-Pesa.",
+      heading: "AI Training: learn how AI training work really operates",
+      suits: [
+        "You are new to AI training work and want to understand it before applying anywhere",
+        "You have seen platform names online and are not sure which ones are open to you",
+        "You are sponsoring a relative who is starting from zero",
+      ],
+      gets: [
+        "A clear picture of what AI training work involves, from rating responses to writing and reviewing examples",
+        "How AI training platforms operate, including screening, projects and quality checks",
+        "How to navigate the AI freelancing ecosystem and compare platforms",
+        "Realistic expectations about eligibility, task availability and pay",
+      ],
+      guides: ["best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
+    },
   },
   {
     slug: "ai-tasking-guidance",
@@ -278,6 +312,18 @@ export const services: Service[] = [
       `${whatsappGreeting}, I am interested in AI Tasking Guidance priced at KES 3,000. I would like assistance understanding task instructions and platform workflows.`,
     featured: true,
     showOnHome: true,
+    page: {
+      title: "AI Tasking Guidance for Outlier & Handshake AI",
+      metaDescription: "One-to-one help understanding task instructions, dashboards and quality expectations on AI training platforms. KES 3,000. You do your own work.",
+      heading: "AI Tasking Guidance: understand the task before you submit it",
+      suits: [
+        "You are already registered on an AI training platform",
+        "You find project guidelines long, unclear or hard to apply",
+        "Your reviews keep pointing out problems you do not fully understand",
+      ],
+      eligibilityNotice: true,
+      guides: ["how-to-pass-ai-training-assessments", "outlier-vs-handshake-ai"],
+    },
   },
   {
     slug: "platform-onboarding",
@@ -297,6 +343,18 @@ export const services: Service[] = [
     whatsappMessage:
       `${whatsappGreeting}, I am interested in Platform Onboarding assistance priced at KES 2,000. Kindly guide me on how to get started.`,
     showOnHome: true,
+    page: {
+      title: "Platform Onboarding: Outlier, Handshake AI & More",
+      metaDescription: "Step-by-step guidance through registration, profile setup and assessments on AI training platforms you are eligible for. KES 2,000, M-Pesa accepted.",
+      heading: "Platform Onboarding: get set up properly, step by step",
+      suits: [
+        "You live in a country your chosen platform accepts",
+        "You want to get your profile, documents and preparation right before you apply",
+        "You started an application and got stuck part of the way",
+      ],
+      eligibilityNotice: true,
+      guides: ["how-to-join-outlier-ai-kenya", "handshake-ai-onboarding-requirements", "best-ai-training-platforms-kenya"],
+    },
   },
   {
     slug: "bms-answers-guidance",
@@ -310,6 +368,22 @@ export const services: Service[] = [
     cta: "Get Guidance",
     whatsappMessage:
       `${whatsappGreeting}, I am interested in BMS & Answers Guidance priced at KES 2,000. Kindly share more information.`,
+    page: {
+      title: "BMS & Answers Guidance",
+      metaDescription: "Guidance on navigating BMS and Answers resources effectively and within platform rules. KES 2,000, payable by M-Pesa. Ask us before you pay.",
+      heading: "BMS & Answers Guidance: use resources within the rules",
+      suits: [
+        "You work with BMS or Answers resources and want to understand how to navigate them",
+        "You want to know what appropriate use looks like under your platform’s rules",
+      ],
+      gets: [
+        "An explanation of BMS and Answers resources and how to navigate them",
+        "Guidance on using them effectively",
+        "Guidance on appropriate use within the rules that apply to your platform",
+      ],
+      eligibilityNotice: true,
+      guides: ["how-to-pass-ai-training-assessments"],
+    },
   },
   {
     slug: "account-setup-assistance",
@@ -333,6 +407,18 @@ export const services: Service[] = [
     cta: "Request Account Setup Assistance",
     whatsappMessage:
       `${whatsappGreeting}, I am interested in Account Setup Assistance priced at USD 100. I would like to understand the requirements and process.`,
+    page: {
+      title: "AI Platform Account Setup Assistance",
+      metaDescription: "Personal support for eligible applicants through application and account setup, in your own identity. USD 100. Approval is always the platform’s decision.",
+      heading: "Account Setup Assistance: personal support for eligible applicants",
+      suits: [
+        "You meet your chosen platform’s location, identity and eligibility requirements",
+        "You want closer, personal support through the whole application",
+        "You are applying in your own name with your own documents",
+      ],
+      eligibilityNotice: true,
+      guides: ["handshake-ai-onboarding-requirements", "how-to-join-outlier-ai-kenya"],
+    },
   },
   {
     slug: "cv-preparation",
@@ -346,6 +432,22 @@ export const services: Service[] = [
     whatsappMessage:
       `${whatsappGreeting}, I would like to get my professional CV prepared. I am interested in your CV Preparation service priced at KES 1,000.`,
     showOnHome: true,
+    page: {
+      title: "AI Training CV Preparation in Kenya",
+      metaDescription: "A professional CV tailored for AI training and remote work applications, prepared for KES 1,000 and payable by M-Pesa. See what to send us.",
+      heading: "Professional CV Preparation for AI training and remote work",
+      suits: [
+        "Your current CV was written for local office jobs",
+        "You have real skills but struggle to present them for remote roles",
+        "You are about to apply and want your CV ready first",
+      ],
+      gets: [
+        "A professional CV prepared or improved from your real education, work and skills",
+        "Wording and structure suited to AI training and remote freelancing applications",
+        "Your strongest relevant experience placed where reviewers will see it",
+      ],
+      guides: ["ai-training-cv-checklist", "best-ai-training-platforms-kenya"],
+    },
   },
   {
     slug: "direct-project-referrals",
@@ -362,6 +464,23 @@ export const services: Service[] = [
     cta: "Request a Referral",
     whatsappMessage:
       `${whatsappGreeting}, I am interested in Direct Project Referrals priced at KES 500. Kindly let me know if there are currently any eligible opportunities available.`,
+    page: {
+      title: "AI Training Project Referrals",
+      metaDescription: "Ask about eligible AI training referral opportunities where the platform permits referrals. KES 500. Availability is confirmed before you pay.",
+      heading: "Direct Project Referrals: ask what is open and eligible",
+      suits: [
+        "You already understand AI training work and have a CV ready",
+        "You meet the country and skill requirements of the project",
+        "You accept that the platform makes the final decision",
+      ],
+      gets: [
+        "Confirmation of whether an eligible referral opportunity is currently available",
+        "Access to that referral opportunity where the platform permits referrals",
+        "Disclosure before you proceed if 4LLANKE receives a referral incentive",
+      ],
+      eligibilityNotice: true,
+      guides: ["best-ai-training-platforms-kenya"],
+    },
   },
   {
     slug: "one-on-one-consultation",
@@ -382,6 +501,17 @@ export const services: Service[] = [
     whatsappMessage:
       `${whatsappGreeting}, I would like to book a One-on-One Consultation priced at KES 1,000. Kindly share the available options.`,
     showOnHome: true,
+    page: {
+      title: "One-on-One AI Freelancing Consultation",
+      metaDescription: "Talk through platform requirements, onboarding problems and next steps in a personal consultation. KES 1,000, payable by M-Pesa.",
+      heading: "One-on-One Consultation: get answers about your own situation",
+      suits: [
+        "You are not sure which platform or service fits you",
+        "You have a specific problem you want to talk through",
+        "You are abroad and planning support for someone in Kenya",
+      ],
+      guides: ["best-ai-training-platforms-kenya", "mpesa-remote-work-kenya"],
+    },
   },
   {
     slug: "vibecoding-training",
@@ -406,6 +536,17 @@ export const services: Service[] = [
     whatsappMessage:
       `${whatsappGreeting}, I am interested in Vibecoding Training priced at USD 50. Kindly share more details on how it works and how to get started.`,
     showOnHome: true,
+    page: {
+      title: "Vibecoding Training: Build Apps with AI",
+      metaDescription: "Live, practical vibecoding training over Google Meet. Learn to plan, prompt, debug and publish a website or app with AI. USD 50, no coding needed.",
+      heading: "Vibecoding Training: build real apps by working with AI",
+      suits: [
+        "You have an idea for a website or app and no coding background",
+        "You want a practical digital skill you can use from Kenya or anywhere else",
+        "You have tried AI coding tools and got stuck when something broke",
+      ],
+      guides: ["what-is-vibecoding-training"],
+    },
   },
 ];
 
