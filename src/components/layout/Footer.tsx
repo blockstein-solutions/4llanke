@@ -24,6 +24,9 @@ export function Footer() {
             <Logo tone="light" />
             <p className="mt-5 font-display text-sm font-medium tracking-wide text-white/90">{businessConfig.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">{businessConfig.description}</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed">
+              Based in {businessConfig.location}, working online with clients in Kenya and abroad. M-Pesa accepted.
+            </p>
             {socials.length > 0 && (
               <ul className="mt-6 flex gap-2" aria-label="Social media">
                 {socials.map((s) => (
@@ -54,14 +57,19 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/faq" className="transition hover:text-white">
+                    FAQ
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
               <h2 className="eyebrow text-slate-500">Services</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {services.slice(0, 6).map((s) => (
+                {services.map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/services#${s.slug}`} className="transition hover:text-white">
+                    <Link href={`/services/${s.slug}`} className="transition hover:text-white">
                       {s.title}
                     </Link>
                   </li>

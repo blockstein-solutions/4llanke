@@ -1,4 +1,5 @@
-import { Check, ShieldCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, ShieldCheck, Sparkles } from "lucide-react";
 import { serviceCategories, type Service } from "@/config/business";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,9 @@ export function ServiceCard({ service, className }: { service: Service; classNam
       </div>
 
       <h3 id={`${service.slug}-title`} className="mt-4 text-xl font-semibold sm:text-[1.35rem]">
-        {service.title}
+        <Link href={`/services/${service.slug}`} className="hover:text-brand-600">
+          {service.title}
+        </Link>
       </h3>
       <p className="mt-3 text-[0.95rem] leading-relaxed">{service.description}</p>
 
@@ -62,6 +65,12 @@ export function ServiceCard({ service, className }: { service: Service; classNam
             <p className="text-xs text-body">Service fee</p>
             <Price price={service.price} size="lg" />
           </div>
+          <Link
+            href={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1.5 pb-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+          >
+            Full details<span className="sr-only"> about {service.title}</span> <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
         <WhatsAppButton
           service={service}

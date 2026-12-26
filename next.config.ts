@@ -20,6 +20,10 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    // Friendly alias: Outlier onboarding is part of the Platform Onboarding service.
+    return [{ source: "/services/outlier-onboarding", destination: "/services/platform-onboarding", permanent: true }];
+  },
   async headers() {
     return [
       {

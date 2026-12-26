@@ -57,7 +57,9 @@ or replaces anything empty, so it never shows a broken or invented contact.
 | Payment methods & instructions | `businessConfig.paymentMethods` (`enabled`, `description`, `details`) and `businessConfig.paymentNote` |
 | Founder information | `businessConfig.founder` (`name`, `role`, `bio[]`, `image`, `experience[]`) — hidden on the live site until `name` is set (a setup hint shows in `npm run dev` only) |
 | Testimonials | `businessConfig.testimonials` — the section stays hidden while the array is empty |
-| FAQs | `faqs` (homepage) and `contactFaqs` (contact page) |
+| FAQs | `faqs` (homepage) and `contactFaqs` (contact page). The full `/faq` page is in `src/config/faq.ts`, which also generates its FAQPage markup |
+| Service pages (`/services/<slug>`) | `services[n].page`: search title, description, heading, who it suits, related guides |
+| Guides (`/guides/<slug>`) | One file each in `src/content/guides/`, listed in `index.ts`. Prices come from the catalog. Recheck platform rules regularly, then change `updated` |
 | Platforms mentioned | `businessConfig.platforms` |
 | Disclaimer | `businessConfig.disclaimer` |
 | Contact form mode | `businessConfig.contactForm` (see section 5) |
@@ -165,6 +167,7 @@ Other hosts (Netlify, a Node server) also work: run `npm run build` then `npm st
 src/
 ├── app/                    # Routes (App Router)
 │   ├── page.tsx            # Home
+│   ├── services/[slug]/ guides/[slug]/ faq/
 │   ├── services/ about/ how-it-works/ contact/ privacy-policy/ terms/
 │   ├── api/contact/route.ts  # Contact-form integration point (returns 501 until configured)
 │   ├── not-found.tsx       # Custom 404
@@ -179,7 +182,8 @@ src/
 │   ├── contact/            # ContactForm, ContactChannels, PaymentMethods
 │   ├── shared/             # Logo, WhatsAppButton, Disclaimer, PageHeader, LegalPage, JsonLd…
 │   └── ui/                 # Button, SectionHeading, EmptyState
-├── config/business.ts      # ← all business content
+├── config/business.ts      # ← all business content (faq.ts holds the /faq page)
+├── content/guides/         # Guides, one file each
 └── lib/                    # whatsapp.ts, validation.ts, seo.ts, utils.ts
 ```
 
